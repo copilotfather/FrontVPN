@@ -243,9 +243,10 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', e => {
                 e.stopPropagation();
                 const sid = btn.dataset.cid;
+                const previousServerId = state.selectedServer?.id;
                 selectServer(sid);
                 if (!state.connected) doConnect();
-                else if (sid !== state.selectedServer?.id) {
+                else if (sid !== previousServerId) {
                     doDisconnect();
                     setTimeout(doConnect, 300);
                 }
